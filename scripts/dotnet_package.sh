@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# a script to package, publish and push nuget packages
+# package the nuget tool and platform archives; publishing is done by release.yml
 ################################################################################
 
 # enable for bash debugging
@@ -19,12 +19,7 @@ cd "$PROJECT_ROOT"
 
 source "$SCRIPT_DIR/utils.sh"
 
-if [ "$RELEASE" == "false" ]; then
-    info "not a release build exiting now"
-    exit 0
-else
-    info "starting release"
-fi
+confirmRunningInDocker
 
 info "packing project"
 
@@ -66,15 +61,6 @@ do
     info "changing directory to $PROJECT_ROOT"
     cd "$PROJECT_ROOT"
 done
-
-[ -n "$NUGET_API_KEY" ] || { error "NUGET_API_KEY is required and not set, aborting"; }
-
-info "pushing to Nuget"
-
-dotnet nuget push \
-    "$ARTIFACTS_DIR/TSQLLint.$VERSION.nupkg" \
-    --api-key "$NUGET_API_KEY"  \
-    --source https://api.nuget.org/v3/index.json
 
 info "done"
 

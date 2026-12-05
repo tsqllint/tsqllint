@@ -29,7 +29,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{52EF
 		..\scripts\dotnet_build_test.sh = ..\scripts\dotnet_build_test.sh
 		..\scripts\dotnet_build_test_local.sh = ..\scripts\dotnet_build_test_local.sh
 		..\scripts\dotnet_package.sh = ..\scripts\dotnet_package.sh
-		..\scripts\github_create_release.sh = ..\scripts\github_create_release.sh
 		..\scripts\utils.sh = ..\scripts\utils.sh
 	EndProjectSection
 EndProject
