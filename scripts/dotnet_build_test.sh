@@ -29,6 +29,18 @@ dotnet restore \
     --verbosity m \
     --packages "$DOTNET_PACKAGE_DIR"
 
+info "checking dependency age"
+
+node "$SCRIPT_DIR/check-dependency-age.mjs" "$PROJECT_ROOT/source"
+
+# only Debug treats warnings as errors
+info "checking for warnings"
+
+dotnet build \
+    "$PROJECT_ROOT/source/TSQLLint.sln" \
+    --configuration Debug \
+    --no-restore
+
 info "building project"
 
 dotnet build \
@@ -49,20 +61,26 @@ command -v reportgenerator >/dev/null 2>&1 || {
     dotnet tool install dotnet-reportgenerator-globaltool --global --version 5.0.2;
 }
 
-TEST_TARGET_FRAMEWORK=$1
+TEST_TARGET_FRAMEWORK="${1:-net8.0}"
 
+# a directory per run keeps stale results out of the report
+COVERAGE_DIR="$(mktemp -d "$COVERAGE_DIR/run-XXXXXX")"
+
+# the solution skips the test project in Release, so name it
 info "running test project on $TEST_TARGET_FRAMEWORK"
 
 dotnet test \
+    --configuration Release \
     --no-restore \
     --collect:"XPlat Code Coverage" \
     --settings "$PROJECT_ROOT/source/coverlet.runsettings" \
     --results-directory "$COVERAGE_DIR" \
     -property:TargetFramework=$TEST_TARGET_FRAMEWORK \
-    "$PROJECT_ROOT/source/TSQLLint.sln"
+    "$PROJECT_ROOT/source/TSQLLint.Tests/TSQLLint.Tests.csproj"
 
 COVERAGE_FILE="$(find $COVERAGE_DIR -name coverage.opencover.xml)"
 info "COVERAGE_FILE: $COVERAGE_FILE"
+[ -n "$COVERAGE_FILE" ] || error "no coverage results, so no tests ran"
 
 reportgenerator \
     -reports:$COVERAGE_FILE \

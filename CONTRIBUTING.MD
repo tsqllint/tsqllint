@@ -5,6 +5,14 @@ email, or any other method with the owners of this repository before making a ch
 
 Please note we have a code of conduct, please follow it in all your interactions with the project.
 
+## Building and Testing
+
+Run `./scripts/dotnet_build_test_local.sh`. It needs Docker and runs the same build and tests as CI.
+On Apple silicon, enable Rosetta (for Colima: `colima start --vm-type vz --vz-rosetta`).
+To build the release packages, run `./scripts/dotnet_build_test_local.sh dotnet_package.sh`.
+Coverage results are written to `artifacts/coverage`.
+Colima shares only your home directory by default, so keep the clone and any worktrees under it.
+
 ## Pull Request Process
 
 1. Fork the master / main branch.
