@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# a script to build, test, and push coverage results to coveralls
+# a script to build and test, with a coverage report
 ################################################################################
 
 # enable for bash debugging
@@ -51,11 +51,6 @@ dotnet build \
 
 info "calculating test coverage"
 
-command -v csmacnz.Coveralls >/dev/null 2>&1 || {
-    info "installing coveralls tooling"
-    dotnet tool install coveralls.net --global --version 3.0.0;
-}
-
 command -v reportgenerator >/dev/null 2>&1 || {
     info "installing report generator tooling"
     dotnet tool install dotnet-reportgenerator-globaltool --global --version 5.0.2;
@@ -89,26 +84,6 @@ reportgenerator \
 # change directory to reduce directory depth in archive file
 cd "$COVERAGE_DIR"
 tar -zcf $COVERAGE_DIR/coverage-report.tgz report
-
-#cd "$PROJECT_ROOT"
-
-#if [[ -n "${COVERALLS_REPO_TOKEN}" ]]; then
-#
-#  info "pushing coverage results"
-#
-#  JOB_ID=${CIRCLE_WORKFLOW_JOB_ID:-"$HEAD_COMMIT"}
-#
-#  csmacnz.Coveralls --opencover -i "$COVERAGE_FILE" \
-#      --repoToken $COVERALLS_REPO_TOKEN \
-#      --commitId $HEAD_COMMIT \
-#      --commitBranch $BRANCH_NAME \
-#      --commitAuthor "$COMMIT_AUTHOR" \
-#      --commitEmail "$COMMIT_AUTHOR_EMAIL" \
-#      --commitMessage "$COMMIT_MESSAGE" \
-#      --jobId $JOB_ID  \
-#      --serviceName "circle-ci"  \
-#      --useRelativePaths
-#fi
 
 info "done"
 
