@@ -17,3 +17,5 @@ jobs:
           fetch-depth: 0 # the version number comes from tags
       # the same command developers run locally
       - run: ./scripts/dotnet_build_test_local.sh
+      # publish resolves per-platform packages, so check it before release day
+      - run: ./scripts/dotnet_build_test_local.sh dotnet_package.sh

@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- fail restore on high (NU1903) or critical (NU1904) advisories, transitive included -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+</Project>
